@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GPF MASTER - Final Sync</title>
+    <title>GPF MASTER - Portfolio Growth Sync</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -74,7 +74,7 @@
     </div>
 
     <div class="zone-2 space-y-3">
-        <h3 class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest border-l-4 border-indigo-600 pl-2 italic">Portfolio Drift & Daily Change</h3>
+        <h3 class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest border-l-4 border-indigo-600 pl-2 italic">Portfolio Growth</h3>
         <div id="analysis_body" class="space-y-3"></div>
     </div>
 
@@ -124,7 +124,6 @@
             let json = JSON.parse(text);
             
             let fetchedData = [];
-            // โค้ดส่วนนี้จะเช็คว่า Google Sheets ส่งข้อมูลแบบเก่าหรือแบบใหม่มาให้ ป้องกันเว็บค้าง 100%
             if (Array.isArray(json)) {
                 fetchedData = json; 
             } else if (json && json.data) {
@@ -139,7 +138,6 @@
                 if (navVal > 0 && navVal < 500) { 
                     currentNavs[item.name] = navVal;
                 }
-                // เช็คว่า Google Sheets มีข้อมูลวันก่อนหน้าพ่วงมาด้วยไหม
                 if (item.nav_yesterday) {
                     const yNavVal = parseFloat(item.nav_yesterday);
                     if (yNavVal > 0 && yNavVal < 500) {
@@ -149,7 +147,6 @@
                 }
             });
 
-            // ถ้าใน Google Sheets ยังไม่ได้ทำระบบเมื่อวาน ให้ใช้ของในเครื่องแทนไปก่อน
             if (!usingSheetsYesterday) {
                 previousNavs = JSON.parse(localStorage.getItem('gpf_cache_yesterday')) || { ...currentNavs };
                 localStorage.setItem('gpf_cache_yesterday', JSON.stringify(currentNavs));
@@ -205,11 +202,13 @@
                 const valPrev = units * pNav;
                 totalValNow += valNow;
                 totalValPrev += valPrev;
-                driftList.push({ name, value: valNow, drift: r, daily: dailyChangePct });
+                
+                // ส่งค่า growth (เปรียบเทียบจากวันเปลี่ยนแผน) เข้าไปแทนที่จะเป็นค่ารายวัน
+                driftList.push({ name, value: valNow, drift: r, growth: growthPct });
             }
         });
 
-        // แสดงผลพอร์ต
+        // แสดงผลพอร์ต โดยใช้ d.growth (เทียบจากวันเริ่มปรับแผน)
         document.getElementById('analysis_body').innerHTML = driftList.map(d => `
             <div class="glass-card p-4">
                 <div class="flex justify-between items-start mb-2">
@@ -217,7 +216,7 @@
                         <span class="text-[11px] font-bold text-white">${d.name}</span>
                         <span class="text-[9px] bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded">${((d.value/totalValNow)*100).toFixed(1)}%</span>
                     </div>
-                    <div class="text-[10px] font-bold ${d.daily>=0?'up':'down'}">${d.daily>=0?'+':''}${d.daily.toFixed(2)}% (วัน)</div>
+                    <div class="text-[10px] font-bold ${d.growth>=0?'up':'down'}">${d.growth>=0?'+':''}${d.growth.toFixed(2)}%</div>
                 </div>
                 <div class="text-right text-lg font-bold text-white tracking-tight">
                     ${d.value.toLocaleString(undefined,{minimumFractionDigits:3})}
