@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GPF MASTER - Portfolio Growth Sync</title>
+    <title>GPF MASTER - Final Sync</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -27,7 +27,7 @@
             <h1 class="text-xl font-bold italic text-indigo-400 uppercase tracking-tighter">GPF MASTER</h1>
             <div class="text-right space-y-1">
                 <div id="sync_status" class="text-[7px] bg-slate-500/20 text-slate-300 px-2 py-1 rounded-lg border border-slate-500/30 font-bold uppercase italic inline-block">SYNCING...</div>
-                <div id="nav_date_display" class="text-[8px] text-indigo-300 font-bold block">DATE: --/--/--</div>
+                <div id="nav_date_display" class="text-[9px] text-indigo-300 font-bold block">DATE: --/--/--</div>
             </div>
         </div>
 
@@ -106,7 +106,9 @@
     </div>
 
 <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzLdpnlyA-5KetDMvjjShMslndUBPQX6Dz-QeiwrzW7fGp821M2HUn7ITuXUL3BZ5-B/exec";
+    // อัปเดตลิงก์ API ล่าสุดของคุณพี่แล้วครับ!
+    const API_URL = "https://script.google.com/macros/s/AKfycbxFaR5I6yu_VijlpMs_VgleNZIdMNz6KLVO8zNR7gZf4_w0zW16QSiv-_7MJhyoZqaOQg/exec";
+    
     const allPlans = ["แผนเชิงรุก 35", "แผนลงทุนพื้นฐานทั่วไป", "แผนตราสารหนี้", "แผนเงินฝากและตราสารหนี้ระยะสั้น", "แผนเชิงรุก 20*", "แผนเชิงรุก 65", "แผนหุ้นไทย", "แผนกองทุนอสังหาริมทรัพย์ไทย", "แผนหุ้นต่างประเทศ", "แผนตราสารหนี้ต่างประเทศ", "แผนทองคำ", "แผนเชิงรุก 75*", "แผนกองทุนรวมวายุภักษ์", "แผนเกษียณสบายใจ 2569", "แผนการลงทุนตามหลักชะรีอะฮ์"];
     
     let currentNavs = {}; 
@@ -124,11 +126,12 @@
             let json = JSON.parse(text);
             
             let fetchedData = [];
+            // รองรับทั้งรูปแบบมี date และแบบ array เพียวๆ
             if (Array.isArray(json)) {
                 fetchedData = json; 
             } else if (json && json.data) {
                 fetchedData = json.data; 
-                if(json.date) dateEl.innerText = "DATE: " + json.date;
+                if(json.date) dateEl.innerText = "DATE: " + json.date; // ดึงวันที่มาโชว์
             }
 
             let usingSheetsYesterday = false;
@@ -138,6 +141,7 @@
                 if (navVal > 0 && navVal < 500) { 
                     currentNavs[item.name] = navVal;
                 }
+                
                 if (item.nav_yesterday) {
                     const yNavVal = parseFloat(item.nav_yesterday);
                     if (yNavVal > 0 && yNavVal < 500) {
@@ -148,8 +152,8 @@
             });
 
             if (!usingSheetsYesterday) {
-                previousNavs = JSON.parse(localStorage.getItem('gpf_cache_yesterday')) || { ...currentNavs };
-                localStorage.setItem('gpf_cache_yesterday', JSON.stringify(currentNavs));
+                previousNavs = JSON.parse(localStorage.getItem('gpf_cache_yesterday_v2')) || { ...currentNavs };
+                localStorage.setItem('gpf_cache_yesterday_v2', JSON.stringify(currentNavs));
             }
             
             syncEl.innerText = "UPDATED";
@@ -161,7 +165,7 @@
             syncEl.innerText = "OFFLINE";
             syncEl.className = "text-[7px] bg-red-500/20 text-red-400 px-2 py-1 rounded-lg border border-red-500/30 font-bold uppercase italic inline-block";
             
-            currentNavs = JSON.parse(localStorage.getItem('gpf_cache_yesterday')) || { ...historicalBase };
+            currentNavs = JSON.parse(localStorage.getItem('gpf_cache_yesterday_v2')) || { ...historicalBase };
             previousNavs = { ...currentNavs };
             updateAll();
         }
@@ -203,7 +207,7 @@
                 totalValNow += valNow;
                 totalValPrev += valPrev;
                 
-                // ส่งค่า growth (เปรียบเทียบจากวันเปลี่ยนแผน) เข้าไปแทนที่จะเป็นค่ารายวัน
+                // เก็บค่า growthPct เพื่อนำไปโชว์ในพอร์ต (เปรียบเทียบจากวันเปลี่ยนแผน)
                 driftList.push({ name, value: valNow, drift: r, growth: growthPct });
             }
         });
@@ -233,7 +237,7 @@
         document.getElementById('diff_daily_total').innerText = `เทียบวันก่อนหน้า: ${dailyTotalChange>=0?'+':''}${dailyTotalChange.toFixed(2)}%`;
         document.getElementById('diff_daily_total').className = `text-[10px] font-bold mt-2 ${dailyTotalChange>=0?'up':'down'}`;
         
-        // แสดงผล Sim Ranking
+        // แสดงผล Sim Ranking (เก็บ % วันก่อนหน้าไว้มุมขวาบน)
         simList.sort((a,b) => b.growth - a.growth);
         document.getElementById('sim_cards').innerHTML = simList.map(s => `
             <div class="glass-card p-4 flex flex-col justify-between h-[85px]">
@@ -281,11 +285,11 @@
     }
 
     function updateRatio(n,v) { userConfig.ratios[n] = parseFloat(v)||0; updateAll(); }
-    function saveAllData() { localStorage.setItem('gpf_code_stable', JSON.stringify(userConfig)); alert("✅ บันทึกข้อมูลสำเร็จ"); }
-    function resetData() { if(confirm("⚠️ ล้างข้อมูลทั้งหมด?")) { localStorage.removeItem('gpf_code_stable'); localStorage.removeItem('gpf_cache_yesterday'); location.reload(); } }
+    function saveAllData() { localStorage.setItem('gpf_code_stable_v3', JSON.stringify(userConfig)); alert("✅ บันทึกข้อมูลสำเร็จ"); }
+    function resetData() { if(confirm("⚠️ ล้างข้อมูลทั้งหมด?")) { localStorage.removeItem('gpf_code_stable_v3'); localStorage.removeItem('gpf_cache_yesterday_v2'); location.reload(); } }
     
     window.onload = () => { 
-        const s = localStorage.getItem('gpf_code_stable');
+        const s = localStorage.getItem('gpf_code_stable_v3');
         if(s) userConfig = JSON.parse(s);
         syncLatestNav(); 
     };
