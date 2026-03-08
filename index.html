@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GPF Ultimate Dashboard - MASTER</title>
+    <title>GPF Ultimate - Masterpiece V.Final</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -24,11 +24,11 @@
 <body>
 
     <div class="zone-1 p-6 rounded-b-[3rem] shadow-2xl space-y-5">
-        <div class="flex justify-between items-center">
-            <h1 class="text-xl font-bold italic text-indigo-400 tracking-tighter">GPF PRO MASTER</h1>
-            <div class="flex gap-2">
-                <div id="sync_status" class="text-[8px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-lg border border-emerald-500/30">SYNCING...</div>
-                <button onclick="openNavModal()" class="bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg font-bold text-[10px] uppercase">NAV ⚙️</button>
+        <div class="flex justify-between items-start">
+            <h1 class="text-xl font-bold italic text-indigo-400 tracking-tighter uppercase">GPF MASTERPIECE</h1>
+            <div class="text-right space-y-1">
+                <div id="sync_status" class="text-[7px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-lg border border-emerald-500/30 font-bold uppercase italic">SYNCING...</div>
+                <div id="nav_date_display" class="text-[8px] text-indigo-300 font-bold uppercase">DATE: --/--/--</div>
             </div>
         </div>
 
@@ -45,125 +45,95 @@
 
         <div class="grid grid-cols-2 gap-3">
             <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
-                <label class="text-[8px] font-bold text-indigo-400 uppercase block mb-0.5">วันที่ปรับพอร์ต</label>
-                <input type="date" id="adjust_date" value="2026-02-03" onchange="updateAll()" class="bg-transparent font-bold text-[13px] border-none p-0 h-auto">
+                <label class="text-[8px] font-bold text-indigo-400 uppercase block mb-0.5">วันที่เริ่มปรับพอร์ต</label>
+                <input type="date" id="adjust_date" value="2026-02-03" onchange="updateAll()" class="bg-transparent font-bold text-[13px] text-white border-none p-0 h-auto">
             </div>
             <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
                 <label class="text-[8px] font-bold text-indigo-400 uppercase block mb-0.5">ออมเพิ่ม (%)</label>
-                <input type="number" id="extra_save" value="0" min="0" max="27" oninput="updateAll()" class="bg-transparent font-bold text-[13px] border-none p-0 h-auto">
+                <input type="number" id="extra_save" value="0" min="0" max="27" oninput="updateAll()" class="bg-transparent font-bold text-[13px] text-white border-none p-0 h-auto">
             </div>
         </div>
 
         <div class="glass-card p-4 bg-indigo-950/40 border-indigo-500/20">
             <div class="flex justify-between items-center mb-3">
-                <span class="text-[9px] font-bold text-indigo-300 uppercase">ยอดนำส่งรายเดือนรวม</span>
+                <span class="text-[9px] font-bold text-indigo-300 uppercase italic">ยอดนำส่งรายเดือนรวม</span>
                 <span id="monthly_total_val" class="text-xl font-bold text-white tracking-tight">0.00</span>
             </div>
-            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[8px] font-bold text-indigo-400 uppercase tracking-tighter italic">
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[8px] font-bold text-indigo-400 italic">
                 <div class="flex justify-between"><span>สะสม(3%):</span> <span id="val_3_pct" class="text-white">0.00</span></div>
-                <div class="flex justify-between"><span>สมทบ(3%):</span> <span id="val_match" class="text-white">0.00</span></div>
-                <div class="flex justify-between"><span>ชดเชย(2%):</span> <span id="val_comp" class="text-white">0.00</span></div>
                 <div class="flex justify-between text-amber-400"><span>ออมเพิ่ม:</span> <span id="val_extra">0.00</span></div>
             </div>
             <div id="acc_label" class="text-[8px] text-center text-indigo-300/50 mt-2.5 pt-2 border-t border-indigo-500/10 italic"></div>
         </div>
 
         <div class="text-center pt-2">
-            <p id="total_val" class="text-4xl font-bold tracking-tighter text-white">0.00</p>
-            <div id="total_pl_badge" class="inline-flex items-center px-3 py-0.5 mt-1.5 rounded-full bg-white/5 border border-white/10">
-                <span id="total_pl" class="text-[10px] font-bold">0.00 (0%)</span>
+            <p id="total_val" class="text-5xl font-bold tracking-tighter text-white">0.00</p>
+            <div class="mt-2 flex flex-col items-center">
+                <span id="total_pl" class="text-xs font-bold px-4 py-1 rounded-full bg-white/5 border border-white/10">0.00 (0%)</span>
+                <span id="diff_daily_total" class="text-[9px] font-bold mt-2 italic tracking-tight"></span>
             </div>
         </div>
     </div>
 
     <div class="zone-2 space-y-3">
-        <h3 class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest title-accent">Portfolio Drift & Gain</h3>
+        <h3 class="text-[9px] font-bold text-indigo-400 uppercase tracking-widest title-accent italic">Portfolio Drift & Daily Performance</h3>
         <div id="analysis_body" class="space-y-2.5"></div>
     </div>
 
     <div class="zone-3 space-y-3">
-        <h3 class="text-[9px] font-bold text-indigo-300 uppercase tracking-widest title-accent">Sim Ranking (100%)</h3>
+        <h3 class="text-[9px] font-bold text-indigo-300 uppercase tracking-widest title-accent italic">Sim Ranking & Daily Change</h3>
         <div id="sim_cards" class="grid grid-cols-2 gap-2.5"></div>
     </div>
 
-    <div class="zone-4 space-y-3">
-        <h3 class="text-[9px] font-bold text-slate-500 uppercase tracking-widest text-center italic mb-4">ปรับสัดส่วนแผนลงทุน (%)</h3>
+    <div class="zone-4 p-8 space-y-4">
+        <h3 class="text-[9px] font-bold text-slate-500 uppercase tracking-widest text-center italic">ปรับสัดส่วนแผนลงทุน (%)</h3>
         <div id="ratio_inputs" class="space-y-2"></div>
     </div>
 
-    <div id="navModal" class="modal">
-        <div class="modal-content shadow-2xl">
-            <div class="flex justify-between items-center mb-5">
-                <h2 class="font-bold text-white text-base">จัดการ NAV รายวัน</h2>
-                <button onclick="closeNavModal()" class="w-8 h-8 bg-white/10 rounded-full text-white text-lg font-bold leading-none">&times;</button>
-            </div>
-            <div id="nav_input_list" class="space-y-2 mb-6 h-80 overflow-y-auto pr-1"></div>
-            <button onclick="saveNavModal()" class="w-full py-4 bg-indigo-600 text-white rounded-xl font-bold">บันทึก NAV</button>
-        </div>
-    </div>
-
     <div class="sticky-footer flex gap-3">
-        <button onclick="saveAllData()" class="flex-1 bg-indigo-600 text-white py-3.5 rounded-2xl font-bold shadow-lg shadow-indigo-500/20 active:scale-95 transition text-sm">💾 บันทึกพอร์ต</button>
-        <button onclick="resetData()" class="w-20 bg-white/5 text-slate-400 py-3.5 rounded-2xl font-bold border border-white/10 active:scale-95 transition uppercase text-[9px]">Reset</button>
+        <button onclick="saveAllData()" class="flex-1 bg-indigo-600 text-white py-3.5 rounded-2xl font-bold shadow-lg active:scale-95 transition text-sm">💾 บันทึกพอร์ต</button>
+        <button onclick="resetData()" class="w-20 bg-white/5 text-slate-400 py-3.5 rounded-2xl font-bold border border-white/10 text-[9px]">RESET</button>
     </div>
 
 <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzLdpnlyA-5KetDMvjjShMslndUBPQX6Dz-QeiwrzW7fGp821M2HUn7ITuXUL3BZ5-B/exec";
+    // ใช้ URL ล่าสุดที่คุณส่งมา
+    const API_URL = "https://script.google.com/macros/s/AKfycbxRYtN-pOsf0Mc27sWnE6WbYq0xxcdTDSHXQCTV1RLso4V5Q9xZlqMejNBWHWfylQSR1A/exec";
     const allPlans = ["แผนเชิงรุก 35", "แผนลงทุนพื้นฐานทั่วไป", "แผนตราสารหนี้", "แผนเงินฝากและตราสารหนี้ระยะสั้น", "แผนเชิงรุก 20*", "แผนเชิงรุก 65", "แผนหุ้นไทย", "แผนกองทุนอสังหาริมทรัพย์ไทย", "แผนหุ้นต่างประเทศ", "แผนตราสารหนี้ต่างประเทศ", "แผนทองคำ", "แผนเชิงรุก 75*", "แผนกองทุนรวมวายุภักษ์", "แผนเกษียณสบายใจ 2569", "แผนการลงทุนตามหลักชะรีอะฮ์"];
     
-    // Fallback Initial NAVs
-    let currentNavs = {"แผนเชิงรุก 35": 35.2294, "แผนลงทุนพื้นฐานทั่วไป": 30.9200, "แผนตราสารหนี้": 24.2848, "แผนเงินฝากและตราสารหนี้ระยะสั้น": 21.5473, "แผนเชิงรุก 20*": 30.3416, "แผนเชิงรุก 65": 41.8097, "แผนหุ้นไทย": 27.6394, "แผนกองทุนอสังหาริมทรัพย์ไทย": 25.3309, "แผนหุ้นต่างประเทศ": 34.2331, "แผนตราสารหนี้ต่างประเทศ": 28.4662, "แผนทองคำ": 68.1868, "แผนเชิงรุก 75*": 35.6970, "แผนกองทุนรวมวายุภักษ์": 11.9758, "แผนเกษียณสบายใจ 2569": 10.0351, "แผนการลงทุนตามหลักชะรีอะฮ์": 10.4744};
+    let currentNavs = {}; 
+    let previousNavs = {}; // เก็บค่าเก่าเพื่อเปรียบเทียบ % รายวัน
     const historicalBase = {"แผนเชิงรุก 35": 34.8086, "แผนลงทุนพื้นฐานทั่วไป": 30.5945, "แผนตราสารหนี้": 24.1556, "แผนเงินฝากและตราสารหนี้ระยะสั้น": 21.5302, "แผนเชิงรุก 20*": 30.0358, "แผนเชิงรุก 65": 41.1202, "แผนหุ้นไทย": 24.1453, "แผนกองทุนอสังหาริมทรัพย์ไทย": 24.5860, "แผนหุ้นต่างประเทศ": 33.7021, "แผนตราสารหนี้ต่างประเทศ": 28.2983, "แผนทองคำ": 65.9610, "แผนเชิงรุก 75*": 35.1110, "แผนกองทุนรวมวายุภักษ์": 11.3768, "แผนเกษียณสบายใจ 2569": 10.0258, "แผนการลงทุนตามหลักชะรีอะฮ์": 10.2968};
 
     let userConfig = { ratios: { "แผนหุ้นต่างประเทศ": 75, "แผนทองคำ": 25 }, customNavs: { "2026-02-03": { ...historicalBase } } };
 
     async function syncLatestNav() {
         const syncEl = document.getElementById('sync_status');
-        syncEl.innerText = "SYNCING...";
+        const dateEl = document.getElementById('nav_date_display');
         try {
             const res = await fetch(API_URL);
-            const data = await res.json();
-            data.forEach(item => { if (currentNavs.hasOwnProperty(item.name)) currentNavs[item.name] = item.nav; });
-            syncEl.innerText = "ONLINE: " + new Date().toLocaleTimeString('th-TH');
-            syncEl.className = "text-[8px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-lg border border-emerald-500/30";
+            const json = await res.json(); // รับ JSON ที่มี navData และ updateDate จาก Apps Script
+            
+            // เก็บค่าเก่าไว้ก่อนเพื่อเปรียบเทียบ % รายวัน
+            previousNavs = JSON.parse(localStorage.getItem('gpf_master_nav_cache')) || { ...currentNavs };
+            
+            // ประมวลผลข้อมูล NAV 15 แผน
+            json.navData.forEach(row => {
+                const name = row[0];
+                const nav = parseFloat(row[1]);
+                if (allPlans.includes(name)) currentNavs[name] = nav;
+            });
+
+            // แสดงวันที่จากช่อง E1 ที่ส่งมาจาก API
+            dateEl.innerText = json.updateDate || "DATE: --/--/--";
+            syncEl.innerText = "ONLINE: " + new Date().toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'});
+            
+            // เก็บ Cache สำหรับเปรียบเทียบครั้งต่อไป
+            localStorage.setItem('gpf_master_nav_cache', JSON.stringify(currentNavs));
             updateAll();
         } catch (e) {
-            syncEl.innerText = "OFFLINE (USING CACHE)";
-            syncEl.className = "text-[8px] bg-red-500/20 text-red-400 px-2 py-1 rounded-lg border border-red-500/30";
+            syncEl.innerText = "OFFLINE MODE";
             updateAll();
         }
-    }
-
-    function openNavModal() {
-        const date = document.getElementById('adjust_date').value;
-        const saved = userConfig.customNavs[date] || {};
-        document.getElementById('nav_input_list').innerHTML = allPlans.map(name => `
-            <div class="flex justify-between items-center p-2.5 bg-white/5 rounded-xl border border-white/10 mb-1.5">
-                <span class="text-[9px] font-bold text-slate-400">${name}</span>
-                <input type="number" step="0.0001" id="modal_nav_${name}" value="${saved[name] || currentNavs[name]}" class="w-20 text-right text-[11px] font-mono font-bold bg-slate-900 border-none p-1.5">
-            </div>`).join('');
-        document.getElementById('navModal').style.display = 'flex';
-    }
-
-    function closeNavModal() { document.getElementById('navModal').style.display = 'none'; }
-
-    function saveNavModal() {
-        const date = document.getElementById('adjust_date').value;
-        if(!userConfig.customNavs[date]) userConfig.customNavs[date] = {};
-        allPlans.forEach(name => { userConfig.customNavs[date][name] = parseFloat(document.getElementById(`modal_nav_${name}`).value); });
-        closeNavModal();
-        updateAll();
-    }
-
-    function renderRatioInputs() {
-        document.getElementById('ratio_inputs').innerHTML = allPlans.map(name => {
-            const r = userConfig.ratios[name] || 0;
-            return `
-                <div class="flex items-center justify-between p-2.5 rounded-xl ${r > 0 ? 'bg-indigo-500/15 border-indigo-500/40 border' : 'bg-white/5 opacity-40 border-white/5'}">
-                    <span class="text-[11px] font-bold text-slate-300">${name}</span>
-                    <input type="number" oninput="updateRatio('${name}', this.value)" value="${r}" class="w-14 p-1.5 text-center text-xs border-none bg-slate-900 rounded-lg font-bold">
-                </div>`;
-        }).join('');
     }
 
     function updateAll() {
@@ -173,79 +143,97 @@
         const startDateVal = document.getElementById('adjust_date').value;
         const startNavs = userConfig.customNavs[startDateVal] || historicalBase;
         
-        const val3 = salary * 0.03;
-        const valComp = salary * 0.02;
-        const valExtra = salary * (extraSave / 100);
-        const monthlyTotal = (val3 * 2) + valComp + valExtra;
-
-        document.getElementById('val_3_pct').innerText = val3.toLocaleString(undefined,{minimumFractionDigits:2});
-        document.getElementById('val_match').innerText = val3.toLocaleString(undefined,{minimumFractionDigits:2});
-        document.getElementById('val_comp').innerText = valComp.toLocaleString(undefined,{minimumFractionDigits:2});
-        document.getElementById('val_extra').innerText = valExtra.toLocaleString(undefined,{minimumFractionDigits:2});
-        document.getElementById('monthly_total_val').innerText = monthlyTotal.toLocaleString(undefined,{minimumFractionDigits:2});
-
+        const monthlyIn = salary * ((8 + extraSave) / 100);
         const diffMonths = (new Date().getFullYear() - new Date(startDateVal).getFullYear()) * 12 + (new Date().getMonth() - new Date(startDateVal).getMonth());
-        const totalCapital = baseStart + (monthlyTotal * diffMonths);
+        const totalCapital = baseStart + (monthlyIn * diffMonths);
 
-        document.getElementById('acc_label').innerText = `สะสม ${diffMonths} งวด | ทุนรวม: ${totalCapital.toLocaleString()} บาท`;
+        document.getElementById('val_3_pct').innerText = (salary * 0.03).toLocaleString(undefined,{minimumFractionDigits:2});
+        document.getElementById('val_extra').innerText = (salary * (extraSave/100)).toLocaleString(undefined,{minimumFractionDigits:2});
+        document.getElementById('monthly_total_val').innerText = monthlyIn.toLocaleString(undefined,{minimumFractionDigits:2});
 
-        let totalValNow = 0; let driftList = []; let simList = [];
+        let totalValNow = 0; let totalValPrev = 0; let driftList = []; let simList = [];
+
         allPlans.forEach(name => {
-            const rStart = userConfig.ratios[name] || 0;
-            const sNav = startNavs[name] || currentNavs[name];
-            const cNav = currentNavs[name];
+            const r = userConfig.ratios[name] || 0;
+            const sNav = startNavs[name] || historicalBase[name];
+            const cNav = currentNavs[name] || historicalBase[name];
+            const pNav = previousNavs[name] || cNav; 
+
+            // คำนวณผลตอบแทนเปรียบเทียบวันก่อนหน้า
+            const dailyChangePct = ((cNav - pNav) / pNav) * 100;
             const simVal = (totalCapital / sNav) * cNav;
-            const simPLPct = ((cNav - sNav) / sNav) * 100;
-            simList.push({ name, value: simVal, plPct: simPLPct });
-            if(rStart > 0) {
-                const units = ((baseStart * (rStart/100)) / sNav) + (((monthlyTotal * diffMonths) * (rStart/100)) / cNav);
+            const growthPct = ((cNav - sNav) / sNav) * 100;
+            
+            simList.push({ name, value: simVal, growth: growthPct, daily: dailyChangePct });
+
+            if(r > 0) {
+                const units = ((baseStart * (r/100)) / sNav) + (((monthlyIn * diffMonths) * (r/100)) / cNav);
                 const valNow = units * cNav;
+                const valPrev = units * pNav;
                 totalValNow += valNow;
-                driftList.push({ name, value: valNow, plPct: simPLPct });
+                totalValPrev += valPrev;
+                driftList.push({ name, value: valNow, daily: dailyChangePct });
             }
         });
 
+        // UI Drift
         document.getElementById('analysis_body').innerHTML = driftList.map(d => `
-            <div class="glass-card p-4 flex justify-between items-center shadow-md">
+            <div class="glass-card p-4 flex justify-between items-center shadow-lg border-l-4 border-indigo-500">
                 <div class="flex-1">
                     <div class="text-[12px] font-bold text-white flex items-center gap-1.5">
-                        ${d.name} <span class="text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded text-[9px]">${((d.value/totalValNow)*100).toFixed(1)}%</span>
+                        <span class="text-indigo-400">(${((d.value/totalValNow)*100).toFixed(1)}%)</span> ${d.name}
                     </div>
                 </div>
                 <div class="text-right">
-                    <div class="text-[10px] font-bold ${d.plPct>=0?'up':'down'}">${d.plPct>=0?'+':''}${d.plPct.toFixed(2)}%</div>
+                    <div class="text-[9px] font-bold ${d.daily>=0?'up':'down'}">${d.daily>=0?'+':''}${d.daily.toFixed(2)}% วัน</div>
                     <div class="text-xs font-bold text-white mt-0.5">${d.value.toLocaleString(undefined,{minimumFractionDigits:2})}</div>
                 </div>
             </div>`).join('');
 
+        // UI Summary
         document.getElementById('total_val').innerText = totalValNow.toLocaleString(undefined,{minimumFractionDigits:2});
+        const dailyTotalChange = totalValPrev > 0 ? ((totalValNow - totalValPrev) / totalValPrev) * 100 : 0;
+        document.getElementById('diff_daily_total').innerText = `รายวันพอร์ตรวม: ${dailyTotalChange>=0?'+':''}${dailyTotalChange.toFixed(2)}%`;
+        document.getElementById('diff_daily_total').className = `text-[9px] font-bold mt-2 italic ${dailyTotalChange>=0?'up':'down'}`;
+        
         const profit = totalValNow - totalCapital;
         const profitPct = totalCapital > 0 ? (profit/totalCapital)*100 : 0;
         document.getElementById('total_pl').innerText = `${profit>=0?'+':''}${profit.toLocaleString()} (${profitPct.toFixed(2)}%)`;
-        document.getElementById('total_pl_badge').className = `inline-flex items-center px-3 py-0.5 mt-1.5 rounded-full bg-white/5 border border-white/10 ${profit>=0?'text-emerald-400':'text-red-400'}`;
+        document.getElementById('total_pl').className = `text-xs font-bold px-4 py-1 rounded-full bg-white/5 border border-white/10 ${profit>=0?'text-emerald-400':'text-red-400'}`;
 
-        simList.sort((a,b) => b.plPct - a.plPct);
+        // UI Sim
+        simList.sort((a,b) => b.growth - a.growth);
         document.getElementById('sim_cards').innerHTML = simList.map(s => `
-            <div class="glass-card p-3 shadow-sm">
+            <div class="glass-card p-3 shadow-sm border border-white/5">
                 <div class="text-[7.5px] font-bold text-slate-500 uppercase truncate mb-1">${s.name}</div>
-                <div class="text-[13px] font-bold text-white tracking-tight">${s.value.toLocaleString(undefined,{maximumFractionDigits:0})}</div>
-                <div class="text-[9px] font-bold ${s.plPct>=0?'up':'down'} mt-0.5">${s.plPct>=0?'+':''}${s.plPct.toFixed(2)}%</div>
+                <div class="text-[12px] font-bold text-white">${s.value.toLocaleString(undefined,{maximumFractionDigits:0})}</div>
+                <div class="flex justify-between mt-1">
+                    <span class="text-[8px] font-bold ${s.growth>=0?'up':'down'}">ทุน:${s.growth.toFixed(1)}%</span>
+                    <span class="text-[8px] font-bold ${s.daily>=0?'up':'down'}">วัน:${s.daily.toFixed(2)}%</span>
+                </div>
             </div>`).join('');
+
+        renderRatioInputs();
+    }
+
+    function renderRatioInputs() {
+        document.getElementById('ratio_inputs').innerHTML = allPlans.map(name => {
+            const r = userConfig.ratios[name] || 0;
+            return `
+                <div class="flex items-center justify-between p-2 rounded-xl ${r > 0 ? 'bg-indigo-500/15 border-indigo-500/40 border' : 'bg-white/5 opacity-40'}">
+                    <span class="text-[10px] font-bold text-slate-300">${name}</span>
+                    <input type="number" oninput="updateRatio('${name}', this.value)" value="${r}" class="w-12 p-1 text-center text-xs bg-slate-900 rounded-lg font-bold text-white">
+                </div>`;
+        }).join('');
     }
 
     function updateRatio(n,v) { userConfig.ratios[n] = parseFloat(v)||0; updateAll(); }
-    function saveAllData() { localStorage.setItem('gpf_master_iphone_final', JSON.stringify(userConfig)); alert("✅ บันทึกพอร์ตลง iPhone เรียบร้อย"); }
-    function resetData() {
-        if(confirm("⚠️ ล้างข้อมูลพอร์ตและ NAV ทั้งหมด?")) {
-            localStorage.removeItem('gpf_master_iphone_final');
-            userConfig = { ratios: { "แผนหุ้นต่างประเทศ": 75, "แผนทองคำ": 25 }, customNavs: { "2026-02-03": { ...historicalBase } } };
-            location.reload();
-        }
-    }
+    function saveAllData() { localStorage.setItem('gpf_masterpiece_final', JSON.stringify(userConfig)); alert("✅ บันทึกพอร์ตสำเร็จ"); }
+    function resetData() { if(confirm("⚠️ ล้างข้อมูลพอร์ต?")) { localStorage.removeItem('gpf_masterpiece_final'); location.reload(); } }
     window.onload = () => { 
-        const s = localStorage.getItem('gpf_master_iphone_final');
+        const s = localStorage.getItem('gpf_masterpiece_final');
         if(s) userConfig = JSON.parse(s);
-        renderRatioInputs(); syncLatestNav(); 
+        syncLatestNav(); 
     };
 </script>
 </body>
